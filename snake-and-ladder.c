@@ -28,7 +28,7 @@ int check_board(int pos) {
     if (pos == 21) return 9;
     if (pos == 27) return 1;
     
-    return pos
+    return pos;
 }
 
 int main(void) {
