@@ -2,6 +2,15 @@
 #include <stdlib.h>
 #include <time.h>
 
+#define NUM_PLAYERS 4
+
+const char *PLAYER_NAMES[NUM_PLAYERS] = {
+    "Mahesh",
+    "Neeraj",
+    "Manish",
+    "Prasad"
+};
+
 int roll_dice() {
     return (rand() % 6) + 1;
 }
@@ -19,36 +28,40 @@ int check_board(int pos) {
     if (pos == 21) return 9;
     if (pos == 27) return 1;
     
-    return pos;
+    return pos
 }
 
 int main(void) {
     srand(time(NULL));
-    int p1 = 0, p2 = 0;
-    int turn = 1;
+    
+    int positions[NUM_PLAYERS] = {0};
+    int turn = 0;
+    int game_over = 0;
 
-    printf("=== SNAKES & LADDERS ===\n\n");
+    printf("=== SNAKE & LADDER ===\n\n");
 
-    while (p1 < 30 && p2 < 30) {
-        printf("Player %d's turn. Press Enter to roll...", turn);
+    while (!game_over) {
+        printf("%s's turn. Press Enter to roll...", PLAYER_NAMES[turn]);
         getchar();
 
         int roll = roll_dice();
         printf("Rolled a %d!\n", roll);
 
-        if (turn == 1) {
-            if (p1 + roll <= 30) p1 += roll;
-            p1 = check_board(p1);
-            printf("Mahesh is now at position %d\n\n", p1);
-            if (p1 == 30) { printf("Mahesh WINS!\n"); break; }
-            turn = 2;
-        } else {
-            if (p2 + roll <= 30) p2 += roll;
-            p2 = check_board(p2);
-            printf("Neeraj is now at position %d\n\n", p2);
-            if (p2 == 30) { printf("Neeraj WINS!\n"); break; }
-            turn = 1;
+        if (positions[turn] + roll <= 30) {
+            positions[turn] += roll;
         }
+        
+        positions[turn] = check_board(positions[turn]);
+        printf("%s is now at position %d\n\n", PLAYER_NAMES[turn], positions[turn]);
+
+        if (positions[turn] == 30) {
+            printf("🎉 %s WINS THE GAME! 🎉\n", PLAYER_NAMES[turn]);
+            game_over = 1;
+            break;
+        }
+
+        turn = (turn + 1) % NUM_PLAYERS;
     }
+
     return 0;
 }
